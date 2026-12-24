@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kimhongbo-kor.github.io/kimhongbo/sitemap.xml

@@ -1,0 +1,93 @@
+#honors{
+  margin:auto;width:min(886px,95vw);max-height:none;border:1px solid #e9d4a9;border-radius:20px;
+  background:#fff;box-shadow:0 20px 88px #03172e55;overflow:hidden
+}
+#honors::backdrop{background:rgba(7,25,48,.56);backdrop-filter:blur(3px)}
+.honors-panel{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
+.honors-head{
+  position:relative;flex-shrink:0;text-align:center;color:white;
+  background:#07182f url('assets/honors.webp') center 47% / 100% 138% no-repeat;
+  border-bottom:2px solid #c6a56a;padding:23px 55px 21px
+}
+#honors-title{font:700 clamp(2rem,3.2vw,2.6rem)/1.34 AcademySerif,serif;letter-spacing:-.055em}
+#honors-title span{display:flex;align-items:center;justify-content:center;gap:14px;font:700 1.09rem/1.55 Academy,sans-serif;color:#f4d18e;letter-spacing:.1em;margin-bottom:4px}
+#honors-title span::before,#honors-title span::after{content:"";height:1px;width:36px;background:#caa664}
+.honors-head p{font-size:1.01rem;letter-spacing:.025em;margin-top:7px;color:#f8e2b3}
+.honors-exit{position:absolute;right:14px;top:13px;color:white;background:#0b1d35ba;border:1px solid #ffffff68;display:grid;place-items:center;border-radius:50%;width:40px;height:40px}
+.honors-exit:focus-visible{outline-color:#efce90;outline-offset:2px}
+.honors-exit:hover{background:#294565}
+.honors-body{padding:0 30px 16px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;outline-offset:-3px}
+#honors-basis{padding:14px 5px;text-align:center;font-size:.94rem;color:#53657a}
+.honors-roll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(10,auto);grid-auto-flow:column;column-gap:38px;list-style:none;position:relative;padding:0}
+.honors-roll::before{content:"";position:absolute;inset:0 auto 0 50%;width:1px;background:#dee4eb}
+.honors-roll li{display:grid;align-items:center;grid-template-columns:1.05fr 1fr auto;gap:6px;min-height:clamp(40px,5vh,47px);border-top:1px solid #e3e8ef;padding:6px 0;font-size:1rem;line-height:1.37}
+.honors-roll strong{color:#132e53;letter-spacing:-.048em}
+.honors-roll li:first-child,.honors-roll li:nth-child(11){border-color:#b6c4d6}
+.honors-roll li span{color:#365883;letter-spacing:-.043em}
+.honors-roll li b{font-size:.95rem;font-weight:500;color:#4f6074;letter-spacing:.04em;text-align:right;padding-right:3px}
+.honors-more{display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;font-weight:600;letter-spacing:.015em;color:#73542a;font-size:.95rem;margin:0 0 0 calc(50% + 19px);transform:translateY(-100%);height:clamp(40px,5vh,47px);margin-bottom:clamp(-47px,-5vh,-40px);background:#fbf6ec;border-radius:7px}
+.honors-more::before,.honors-more::after{width:6px;height:6px;background:#c29a58;content:"";transform:rotate(45deg)}
+.honors-actions{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dae2ec;background:#f5f8fc;padding:12px 30px;gap:15px}
+#honors-snooze{color:#485d75;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a7b6c8;font-size:.95rem}
+.honors-actions .button{min-width:104px;min-height:43px}
+.honors-link{background:#fffdf7ed;border-color:#c8b78c;color:#5b461d}
+.footer-links button{font-size:.95rem}
+.footer-links button:hover{color:var(--blue)}
+@media(max-height:785px){
+  .honors-head{padding-block:15px}
+  #honors-title{font-size:2.15rem}
+  #honors-basis{padding-block:10px}
+  .honors-actions{padding-block:8px}
+}
+@media(max-width:880px){
+  .honors-body{padding-inline:20px}
+  .honors-roll{column-gap:26px}
+  .honors-roll li{font-size:.96rem}
+  .honors-more{margin-left:calc(50% + 13px)}
+}
+@media(max-width:770px){
+  #honors{width:min(510px,94vw);border-radius:17px}
+  .honors-head{padding:17px 28px 15px;background-size:100% auto}
+  #honors-title{font-size:clamp(1.55rem,6.6vw,2rem)}
+  #honors-title span{font-size:.92rem;margin-bottom:3px;gap:9px}
+  #honors-title span::before,#honors-title span::after{width:22px}
+  .honors-head p{font-size:.92rem;margin-top:4px;letter-spacing:.005em}
+  .honors-exit{width:35px;height:35px;right:8px;top:8px}
+  #honors-basis{font-size:.88rem;padding:11px 0}
+  .honors-body{padding:0 19px 15px}
+  .honors-roll{display:block}
+  .honors-roll::before{display:none}
+  .honors-roll li{min-height:46px;grid-template-columns:1.13fr 1fr auto;line-height:1.45}
+  .honors-roll li:nth-child(11){border-color:#e3e8ef}
+  .honors-more{transform:none;margin:10px 0 0;height:42px}
+  .honors-actions{padding:9px 18px}
+  .honors-actions .button{min-width:84px}
+  .hero-links .button{padding:7px 10px;font-size:.94rem}
+  .hero-links .button svg,.hero-links .button [data-symbol]{display:none}
+  .footer-links{gap:16px}
+}
+@media(max-width:415px){
+  .honors-body{padding-inline:16px}
+  .honors-roll li{grid-template-columns:1fr auto;gap:1px 10px;padding:9px 3px}
+  .honors-roll li span{grid-column:1;font-size:.92rem}
+  .honors-roll li b{grid-area:1/2/3/3;font-size:1rem}
+  .honors-roll strong{font-size:1rem}
+  .hero-links{gap:6px}
+  .hero-links .button{padding-inline:9px;letter-spacing:-.05em;font-size:.9rem}
+  .footer-links{flex-wrap:wrap;justify-content:center;gap:8px 14px}
+}
+@media(max-width:355px){
+  .hero-links .button{font-size:.875rem;padding-inline:6px}
+  .honors-head{background-size:100% 100%}
+  .honors-exit{width:32px;height:32px}
+  .honors-actions{padding-inline:14px}
+}
+@media(max-height:530px){
+  .honors-head{padding:10px 44px;background-size:cover}
+  #honors-title{font-size:1.4rem}
+  #honors-title span{display:inline;margin-right:9px;font-size:.97rem}
+  .honors-head p{display:none}
+  .honors-exit{width:32px;height:32px;top:5px;right:8px}
+  .honors-actions{padding-block:4px}
+  .honors-actions .button{min-height:38px}
+}
