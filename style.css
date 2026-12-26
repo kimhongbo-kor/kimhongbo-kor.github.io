@@ -403,6 +403,9 @@ button:disabled{opacity:.45}
 .contact p{margin:8px 0 12px;color:var(--body)}
 .contact-tel{width:max-content;gap:11px;font-size:1.6rem;font-weight:700;letter-spacing:.01em}
 .contact-tel svg{width:22px;height:22px}
+.contact-blog{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:max-content;margin-top:16px;padding:9px 18px;min-height:46px;font-weight:600;color:white;background:var(--navy);border-radius:9px}
+.contact-blog svg{width:19px;height:19px}
+.contact-blog:hover{background:#1c5ea8}
 .share{flex-shrink:0}
 .share img{border-radius:6px}
 .share h3{font-size:1.1rem;margin-bottom:8px}
