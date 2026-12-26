@@ -101,19 +101,15 @@ const filtered = (id, program='all') => courses.filter(c =>
 // Shared by the home page, the course dialog, and the standalone course pages.
 function bookVideo(heading = 'h2') {
   const title = '2027 겨울 강의 교재 한눈에 보기';
-  const videoId = 'jZuYv1wUsZs';
+  const base = /\/courses\//.test(location.pathname) ? '../../' : '';
   return `<section class="book-video" aria-label="${title}">
     <${heading} class="book-video-title">${title}</${heading}>
     <div class="short-frame">
-      <iframe title="${title}" width="360" height="640"
-        src="https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1&amp;rel=0&amp;hl=ko"
-        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-        allow="encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe>
+      <video title="${title}" width="360" height="640" controls playsinline preload="none"
+        poster="${base}assets/winter-books-shorts.jpg">
+        <source src="${base}assets/winter-books-shorts.mp4" type="video/mp4">
+      </video>
     </div>
-    <a class="watch-on-youtube" href="https://youtube.com/shorts/${videoId}" target="_blank" rel="noopener" aria-label="${title} YouTube에서 보기 (새 창)">
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" stroke-linejoin="round" fill="currentColor"/></svg>
-      YouTube에서 보기
-    </a>
   </section>`;
 }
 
