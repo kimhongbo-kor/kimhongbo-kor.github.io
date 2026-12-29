@@ -557,3 +557,18 @@ button:disabled{opacity:.45}
   .short-frame{border-radius:13px}
 }
 .short-frame video{display:block;width:100%;height:100%;border:0;object-fit:cover;background:#000}
+
+/* 2월 토막 특강 */
+.special{scroll-margin-top:calc(var(--header) + 16px);padding-block:0 44px;outline:none}
+.special-box{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;background:#ebeaf4;border-radius:22px;padding:clamp(26px,3.6vw,46px)}
+.special .tag{position:static;display:inline-block;background:#242a49;color:#fff}
+.special h2{font-size:clamp(1.6rem,2.8vw,2.2rem);letter-spacing:-.055em;line-height:1.3;color:#1c2540;margin:12px 0 10px}
+.special-text p{color:var(--body);line-height:1.75;word-break:keep-all;text-wrap:pretty}
+.special-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;margin:20px 0;padding:0;list-style:none;counter-reset:t}
+.special-themes li{counter-increment:t;font-weight:600;color:#3d3f6b;border-top:1px solid #c3bfd8;padding-top:9px;letter-spacing:-.03em;word-break:keep-all}
+.special-themes li::before{content:counter(t);margin-right:9px;color:#7a6796}
+.special-text .special-when{color:#1c2540;font-weight:600;margin-bottom:18px}
+.special-books{display:grid;gap:16px}
+.special-books .course-book{margin:0;background:#fff;border-color:#d6d2e6}
+@media(max-width:840px){.special-box{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.special{padding-block:0 26px}.special-box{border-radius:16px;padding:22px 17px}.special-themes{grid-template-columns:minmax(0,1fr)}.special .button{width:100%}}

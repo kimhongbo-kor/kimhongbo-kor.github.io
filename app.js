@@ -157,7 +157,7 @@ function drawComparison() {
 
 // Detach the home player while it is hidden to stop playback behind another view.
 const homeFrame = $('#books .short-frame');
-const homePlayer = homeFrame.querySelector('iframe');
+const homePlayer = homeFrame.querySelector('video,iframe');
 function syncHomeVideo() {
   if (page !== 'courses' || dialog.open) homePlayer.remove();
   else if (!homePlayer.isConnected) homeFrame.append(homePlayer);
@@ -189,7 +189,7 @@ function go() {
   document.title = page==='courses' ? homeTitle :
     ({schedule:'2027 주간 시간표',about:'학원 소개',compare:'2027 강좌 비교'})[page]+' | 김홍보 국어학원';
   syncHomeVideo();
-  const target = hash==='books' ? $('#books') : hash==='contact' ? $('#contact') : ['regular','winter','courses'].includes(hash) ? $('.catalog') : null;
+  const target = hash==='books' ? $('#books') : hash==='special' ? $('#special') : hash==='contact' ? $('#contact') : ['regular','winter','courses'].includes(hash) ? $('.catalog') : null;
   if(target) {
     target.scrollIntoView({block:'start'});
     target.focus({preventScroll:true});
