@@ -36,6 +36,7 @@ main h2{font:700 clamp(23px,4vw,30px)/1.3 'Gowun Batang',serif;margin:0}main{pad
 .seg [aria-pressed=true]{color:#fff;font-weight:700}.seg .g[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.seg .y[aria-pressed=true]{background:var(--mid);border-color:var(--mid)}.seg .r[aria-pressed=true]{background:var(--no);border-color:var(--no)}
 .wr{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:flex-end}.wr input{width:180px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 11px}@media(max-width:760px){.wr .seg,.wr input{flex:1 1 100%}.wr input{margin-left:76px;flex-basis:calc(100% - 76px)}}
 .ev{grid-column:1/-1;font-size:14px;color:var(--mute)}.ev textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 11px;font-size:16px;resize:vertical;field-sizing:content;min-height:64px}
+.nt{background:var(--soft);border-radius:12px;padding:12px 16px;margin:0 0 14px}.nt b{color:var(--ct)}.nt p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.nt small{color:var(--mute);font-size:14px}.nbar{display:flex;gap:12px;align-items:center;justify-content:space-between}.nbar .btn{flex:none}
 .memo{grid-column:1/-1;display:flex;justify-content:flex-end}
 .empty{padding:44px 0;text-align:center;color:var(--mute)}
 @media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}.seg span{width:76px;margin:0;white-space:normal;line-height:1.3}.seg button{flex:1;padding-inline:4px}}
@@ -96,6 +97,9 @@ const les=(c,k)=>L[c+'-'+k]||{},dateOf=(c,k)=>les(c,k).date||iso(new Date(2027,0
 const md=s=>{const d=new Date(s+'T00:00:00');return`${d.getMonth()+1}/${d.getDate()}`},ko=s=>{const d=new Date(s+'T00:00:00');return`${d.getMonth()+1}월 ${d.getDate()}일(${DN[d.getDay()]})`};
 const inC=c=>Object.values(S).filter(s=>(s.courses||[]).includes(c)).sort((a,b)=>(a.order||0)-(b.order||0)||a.name.localeCompare(b.name,'ko'));
 const key=(c,k,s)=>`${c}-${k}-${s}`,mk=(c,k,s)=>M[key(c,k,s)]||{};
+// 반 공지: lessons 안의 '반-notice' 문서
+const noteOf=c=>L[c+'-notice']||{},live=n=>!!(n&&n.text&&(!n.until||n.until>=iso(new Date())));
+const noteBox=(c,n)=>`<div class="nt"><b>${c.n} 공지</b><p>${E(n.text)}</p></div>`;
 // 오늘 또는 가장 가까운 다음 수업
 function near(c){const t=iso(new Date());for(let k=1;k<=8;k++)if(!les(c,k).off&&dateOf(c,k)>=t)return k;return 8}
 function pick(){const t=iso(new Date());cid=[...C].filter(c=>inC(c.id).length).sort((a,b)=>{const f=c=>{const d=dateOf(c.id,near(c.id));return d<t?'9'+d:d};return f(a)<f(b)?-1:1})[0]?.id||'classic';w=near(cid)}
@@ -118,7 +122,8 @@ const seg=(l,arr,f)=>`<div class="seg" role="group" aria-label="${l}"><span>${l}
 function render(){shell();const c=course(cid),ls=inC(cid),m=$('main');
  if(!ready){m.innerHTML='<p class="empty">학생 명단을 불러오고 있습니다.</p>';return}
  if(tab==='check'){const x=les(cid,w);
-  m.innerHTML=weeks()+`<h2>${w}주차 · ${ko(dateOf(cid,w))}${x.off?' 휴강':''}</h2><p class="sub">${c.wk[w-1].slice(0,2).join(' · ')} / ${c.t}</p>${warmOf(c,w)?`<p class="sub">${warmOf(c,w)}</p>`:''}<div class="sum" id="sum"></div>`+
+  const nt=noteOf(cid);
+  m.innerHTML=weeks()+`<div class="nt nbar"><div><b>반 공지</b><p>${nt.text?E(nt.text):'없음'}</p>${nt.text&&nt.until?`<small>${live(nt)?ko(nt.until)+'까지 보임':'기간이 지나 학생에게 보이지 않음'}</small>`:''}</div><button class="btn" data-note>${nt.text?'고치기':'공지 쓰기'}</button></div><h2>${w}주차 · ${ko(dateOf(cid,w))}${x.off?' 휴강':''}</h2><p class="sub">${c.wk[w-1].slice(0,2).join(' · ')} / ${c.t}</p>${warmOf(c,w)?`<p class="sub">${warmOf(c,w)}</p>`:''}<div class="sum" id="sum"></div>`+
   (x.off?'<p class="empty">휴강으로 표시된 날입니다. 수업과정에서 바꿀 수 있습니다.</p>':ls.length?`<div class="bar"><button class="btn p" data-do="allo">남은 학생 모두 출석</button><button class="btn" data-do="alld">남은 학생 모두 ${c.hw} 완료</button>${c.warm&&w>1?'<button class="btn" data-do="ally">남은 학생 모두 예열 완료</button>':''}<button class="btn" data-do="undo" id="undo" ${last?'':'hidden'}>되돌리기</button></div>`+
   ls.map(s=>`<div class="st" data-s="${E(s.id)}"><button class="nm" data-do="info"><b>${E(s.name)}</b><small>${E([s.school,s.grade&&s.grade+'학년'].filter(Boolean).join(' '))}</small></button>${seg('출결',A,'a')}${seg(c.hw,H,'h')}${c.warm&&w>1?`<div class="wr">${seg('예열',H,'y')}<input id="ys-${E(s.id)}" data-f="ys" placeholder="맞힌 개수 (예: 6/8)" aria-label="${E(s.name)} 예열 맞힌 개수" maxlength="20"></div>`:''}${c.ev?`<label class="ev">전달 사항 <small>학생·학부모에게 보임</small><textarea id="ev-${E(s.id)}" data-f="ev" rows="2" maxlength="1000" placeholder="학생에게 전할 말"></textarea></label>`:''}<div class="memo"><button class="btn" data-do="copy">안내 문구 복사</button></div></div>`).join('')
   :'<p class="empty">이 반에 등록된 학생이 없습니다. 학생 화면에서 추가해 주세요.</p>');paint()}
@@ -150,7 +155,7 @@ const recs=(id,c)=>c.wk.map((t,i)=>({k:i+1,t,m:mk(c.id,i+1,id),off:les(c.id,i+1)
 const tot=r=>{const a=r.filter(x=>x.a&&!x.off),h=r.filter(x=>x.h&&!x.off);return[`${a.filter(x=>x.m.a!=='x').length}/${a.length}회`,`${h.filter(x=>x.m.h==='d').length}/${h.length}회`]};
 const mine=id=>C.filter(c=>(S[id].courses||[]).includes(c.id));
 function view(id,ci){const s=S[id],cs=mine(id);F=null;if(!cs.length)return info(id);const c=cs.find(x=>x.id===ci)||cs[0],r=recs(id,c),[a,h]=tot(r);
- show(`<i class="lg" role="img" aria-label="김홍보 국어학원"></i><h3 id="dt">${E(s.name)} 학생</h3>${cs.length>1?`<div class="act" style="margin-top:10px">${cs.map(x=>`<button class="btn ${x===c?'p':''}" data-view="${E(id)}" data-vc="${x.id}">${x.n}</button>`).join('')}</div>`:''}<div class="sum"><span>출석<b>${a}</b></span><span>${c.hw} 완료<b>${h}</b></span></div><ol class="cur vw">${r.map(x=>`<li><div class="d"><b>${x.k}주차</b>${md(x.d)}(${DN[new Date(x.d+'T00:00:00').getDay()]})</div><div><span class="t">${x.t[1]}</span><p>${x.t[0]}${x.t[2]?': '+x.t[2]:''}</p><p>${x.off?'휴강':x.a||x.h||c.warm&&wt(x.m)?[x.a&&`<span class="a ${x.a[0]}">${x.a[1]}</span>`,x.h&&`<span class="h ${x.h[0]}">${c.hw} ${x.h[1]}</span>`,c.warm&&wt(x.m)&&`<span class="h"> 예열 ${E(wt(x.m))}</span>`].filter(Boolean).join(''):'기록 전'}</p>${c.ev&&x.m.ev?`<p class="evt">전달 사항: ${E(x.m.ev)}</p>`:''}</div></li>`).join('')}</ol><div class="act"><button class="btn" data-ed0="${E(id)}">돌아가기</button><span class="sp"></span><button class="btn p" data-rep="${E(id)}" data-vc="${c.id}">기록 문구 복사</button></div>`);D.scrollTop=0}
+ show(`<i class="lg" role="img" aria-label="김홍보 국어학원"></i><h3 id="dt">${E(s.name)} 학생</h3>${cs.length>1?`<div class="act" style="margin-top:10px">${cs.map(x=>`<button class="btn ${x===c?'p':''}" data-view="${E(id)}" data-vc="${x.id}">${x.n}</button>`).join('')}</div>`:''}${live(noteOf(c.id))?`<div style="margin-top:14px">${noteBox(c,noteOf(c.id))}</div>`:''}<div class="sum"><span>출석<b>${a}</b></span><span>${c.hw} 완료<b>${h}</b></span></div><ol class="cur vw">${r.map(x=>`<li><div class="d"><b>${x.k}주차</b>${md(x.d)}(${DN[new Date(x.d+'T00:00:00').getDay()]})</div><div><span class="t">${x.t[1]}</span><p>${x.t[0]}${x.t[2]?': '+x.t[2]:''}</p><p>${x.off?'휴강':x.a||x.h||c.warm&&wt(x.m)?[x.a&&`<span class="a ${x.a[0]}">${x.a[1]}</span>`,x.h&&`<span class="h ${x.h[0]}">${c.hw} ${x.h[1]}</span>`,c.warm&&wt(x.m)&&`<span class="h"> 예열 ${E(wt(x.m))}</span>`].filter(Boolean).join(''):'기록 전'}</p>${c.ev&&x.m.ev?`<p class="evt">전달 사항: ${E(x.m.ev)}</p>`:''}</div></li>`).join('')}</ol><div class="act"><button class="btn" data-ed0="${E(id)}">돌아가기</button><span class="sp"></span><button class="btn p" data-rep="${E(id)}" data-vc="${c.id}">기록 문구 복사</button></div>`);D.scrollTop=0}
 function rep(id,ci){const c=course(ci),r=recs(id,c),[a,h]=tot(r),l=r.filter(x=>!x.off&&(x.a||x.h||c.warm&&wt(x.m)||c.ev&&x.m.ev));
  return`[김홍보 국어학원] ${S[id].name} 학생\n${c.n} 학습 기록\n\n출석 ${a}, ${c.hw} 완료 ${h}\n\n${l.map(x=>`${x.k}주차 ${md(x.d)} ${x.t[1]}\n- ${[x.a&&x.a[1],x.h&&c.hw+' '+x.h[1],c.warm&&wt(x.m)&&'예열 '+wt(x.m)].filter(Boolean).join(', ')||'기록 전'}${c.ev&&x.m.ev?`\n- 전달 사항: ${x.m.ev}`:''}`).join('\n')||'아직 기록이 없습니다.'}\n\n문의 052-937-0909`}
 function form(id,v){const s=v||S[id]||{courses:[cid]};F={kind:'stu',id:id||''};
@@ -158,6 +163,7 @@ function form(id,v){const s=v||S[id]||{courses:[cid]};F={kind:'stu',id:id||''};
 const read=()=>({name:$('f-name').value.trim(),school:$('f-school').value.trim(),grade:$('f-grade').value.trim(),phone:$('f-phone').value.trim(),parent:$('f-parent').value.trim(),rel:$('f-rel').value.trim(),open:$('f-open').checked,courses:C.filter(c=>$('f-c-'+c.id).checked).map(c=>c.id)});
 const readL=()=>({date:$('f-date').value,off:$('f-off').checked,memo:$('f-memo').value.trim()});
 function lesson(k,v){const x=v||les(cid,k);F={kind:'les',id:k,c:cid};show(`<h3 id="dt">${course(cid).n} ${k}주차</h3><p class="sub">${course(cid).wk[k-1].slice(0,2).join(' · ')}</p><label>수업일<input id="f-date" type="date" value="${E(v?v.date:dateOf(cid,k))}"></label><label class="ck"><input id="f-off" type="checkbox" ${x.off?'checked':''}>휴강</label><label>진도 메모<textarea id="f-memo" rows="4" maxlength="1000">${E(x.memo)}</textarea></label><div class="act"><span class="sp"></span><button class="btn" data-x>취소</button><button class="btn p" data-ok>저장</button></div>`)}
+function notice(){const n=noteOf(cid);F={kind:'note',c:cid};show(`<h3 id="dt">${course(cid).n} 공지</h3><p class="sub">이 반 학생 모두의 화면 맨 위에 나옵니다.</p><label>내용<textarea id="f-note" rows="5" maxlength="1000">${E(n.text)}</textarea></label><label>언제까지 보일까요? (비우면 내릴 때까지)<input id="f-until" type="date" value="${E(n.until)}"></label><p class="err" id="err" role="alert"></p><div class="act">${n.text?'<button class="btn" data-nodel>공지 내리기</button>':''}<span class="sp"></span><button class="btn" data-x>취소</button><button class="btn p" data-ok>올리기</button></div>`)}
 function msg(id){const s=S[id],m=mk(cid,w,id),c=course(cid),a=A.find(x=>x[0]===m.a),h=H.find(x=>x[0]===m.h);
  const body=[`수업 내용: ${c.wk[w-1].slice(0,2).join(' - ')}${c.wk[w-1][2]?` (${c.wk[w-1][2]})`:''}`,a&&`출결: ${a[1]}`,h&&`${c.hw}: ${h[1]}`,c.warm&&wt(m)&&`예열: ${wt(m)}`,c.ev&&m.ev&&`전달 사항: ${m.ev}`].filter(Boolean).join('\n');
  return`[김홍보 국어학원] ${s.name} 학생\n${ko(dateOf(cid,w))} ${c.n} ${w}주차 수업 안내입니다.\n\n${body}\n\n문의 052-937-0909`}
@@ -194,12 +200,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.view)view(d.view,d.vc)
  else if(d.ed0)info(d.ed0)
  else if(d.les)lesson(+d.les)
+ else if('note'in d)notice()
+ else if('nodel'in d){const k=F.c+'-notice';delete L[k];put('lessons',k,null);D.close();render();if(typeof sync==='function')sync()}
  else if('x'in d)D.close()
  else if(d.ed)form(d.ed)
  else if(d.del){if(!d.sure){d.sure=1;b.textContent='정말 삭제';$('err').textContent='이 학생의 출결과 과제 기록도 함께 지워지며 되돌릴 수 없습니다.';return}
   const id=d.del;for(const[k,m]of Object.entries(M))if(m.s===id){delete M[k];put('marks',k,null)}delete S[id];put('students',id,null);D.close();render()}
  else if('ok'in d){if(F.kind==='stu'){const v=read();if(!v.name){$('err').textContent='이름을 적어 주세요.';$('f-name').focus();return}
    const id=F.id||'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),o=S[id]?.order||Math.max(0,...Object.values(S).map(s=>s.order||0))+1;S[id]={...v,order:o,id,code:S[id]?.code||newCode()};const{id:_,...doc}=S[id];put('students',id,doc)}
+  else if(F.kind==='note'){const t=$('f-note').value.trim(),u=$('f-until').value;if(!t){$('err').textContent='공지 내용을 적어 주세요.';return}if(u&&u<iso(new Date())){$('err').textContent='이미 지난 날짜입니다.';return}const k=F.c+'-notice',v={text:t,until:u};L[k]=v;put('lessons',k,v)}
   else{const v=readL(),k=F.c+'-'+F.id;if(!v.date)delete v.date;L[k]=v;put('lessons',k,v)}D.close();render();sync()}
 });
 /* 전달 사항: 적다가 1초 쉬면 저장. 적기 시작한 반·주차에 저장 */
@@ -211,8 +220,8 @@ document.addEventListener('change',async e=>{if(e.target.id!=='imp'||!e.target.f
  for(const col of['students','marks','lessons'])for(const[i,v]of Object.entries(j[col]||{})){const x=col==='students'?{...v,open:!!(v.open&&v.code),code:v.code||newCode()}:v;({students:S,marks:M,lessons:L})[col][i]=col==='students'?{...x,id:i}:x;put(col,i,x)}render()}catch(x){note('명단 파일을 읽지 못했습니다')}});
 D.addEventListener('close',()=>{F=null;D.innerHTML=''});
 /* 새 판이 올라와도 보던 화면과 적던 내용을 유지 */
-const hot=null;hot?.snapshot(()=>({tab,cid,w,q,F,v:F?(F.kind==='stu'?read():readL()):null}));
-let back=null;const restore=()=>{if(!back)return;const b=back;back=null;tab=b.tab;cid=course(b.cid)?b.cid:C[0].id;w=b.w;q=b.q||'';render();if(b.F)b.F.kind==='stu'?form(b.F.id,b.v):lesson(b.F.id,b.v)};
+const hot=null;hot?.snapshot(()=>({tab,cid,w,q,F,v:F&&F.kind!=='note'?(F.kind==='stu'?read():readL()):null}));
+let back=null;const restore=()=>{if(!back)return;const b=back;back=null;tab=b.tab;cid=course(b.cid)?b.cid:C[0].id;w=b.w;q=b.q||'';render();if(b.F&&b.v)b.F.kind==='stu'?form(b.F.id,b.v):lesson(b.F.id,b.v)};
 hot?.ready?.(d=>{if(d&&d.tab){back=d;if(ready)restore()}});
 document.documentElement.style.setProperty('--lg',`url(${$('logo').src})`);
 /* 구글 로그인과 저장소 */
@@ -223,7 +232,7 @@ function openDb(){firebase.initializeApp(window.FB);const au=firebase.auth();
 const AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',newCode=()=>{let o='';while(o.length<10){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<248)o+=AB[b%31]}return o},pc=c=>c.slice(0,5)+'-'+c.slice(5);
 const canon=v=>Array.isArray(v)?'['+v.map(canon)+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k]))+'}':JSON.stringify(v);
 let P=null,syncT=null;
-const pub=s=>({name:s.name,courses:mine(s.id).map(c=>c.id),weeks:Object.fromEntries(mine(s.id).map(c=>[c.id,c.wk.map((_,i)=>{const m=mk(c.id,i+1,s.id),l=les(c.id,i+1),o={a:m.a||'',h:m.h||''};if(c.warm){o.y=m.y||'';o.ys=m.ys||''}if(c.ev)o.ev=m.ev||'';if(l.date)o.date=l.date;if(l.off)o.off=true;return o})]))});
+const pub=s=>({name:s.name,notice:Object.fromEntries(mine(s.id).filter(c=>live(noteOf(c.id))).map(c=>[c.id,{text:noteOf(c.id).text,until:noteOf(c.id).until||''}])),courses:mine(s.id).map(c=>c.id),weeks:Object.fromEntries(mine(s.id).map(c=>[c.id,c.wk.map((_,i)=>{const m=mk(c.id,i+1,s.id),l=les(c.id,i+1),o={a:m.a||'',h:m.h||''};if(c.warm){o.y=m.y||'';o.ys=m.ys||''}if(c.ev)o.ev=m.ev||'';if(l.date)o.date=l.date;if(l.off)o.off=true;return o})]))});
 function sync(){clearTimeout(syncT);syncT=setTimeout(()=>{if(!ready||!P)return;const want={};for(const s of Object.values(S))if(s.open&&s.code)want[s.code]=pub(s);
  for(const c in want)if(!P[c]||canon(P[c])!==canon(want[c])){P[c]=want[c];put('records',c,want[c])}
  for(const c in P)if(!want[c]){delete P[c];put('records',c,null)}},400)}
