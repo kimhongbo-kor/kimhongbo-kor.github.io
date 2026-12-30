@@ -36,7 +36,7 @@ main h2{font:700 clamp(23px,4vw,30px)/1.3 'Gowun Batang',serif;margin:0}main{pad
 .seg [aria-pressed=true]{color:#fff;font-weight:700}.seg .g[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.seg .y[aria-pressed=true]{background:var(--mid);border-color:var(--mid)}.seg .r[aria-pressed=true]{background:var(--no);border-color:var(--no)}
 .wr{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:flex-end}.wr input{width:180px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 11px}@media(max-width:760px){.wr .seg,.wr input{flex:1 1 100%}.wr input{margin-left:76px;flex-basis:calc(100% - 76px)}}
 .ev{grid-column:1/-1;font-size:14px;color:var(--mute)}.ev textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 11px;font-size:16px;resize:vertical;field-sizing:content;min-height:64px}
-.memo{grid-column:1/-1;display:flex;gap:8px}.memo input{flex:1;border:0;border-bottom:1px dashed var(--line);background:none;padding:8px 2px;border-radius:0}
+.memo{grid-column:1/-1;display:flex;justify-content:flex-end}
 .empty{padding:44px 0;text-align:center;color:var(--mute)}
 @media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}.seg span{width:76px;margin:0;white-space:normal;line-height:1.3}.seg button{flex:1;padding-inline:4px}}
 .scroll{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:center}th{font-weight:500;color:var(--mute);font-size:14px}
@@ -71,7 +71,7 @@ dialog label{display:block;font-size:14px;color:var(--mute);margin-top:12px}dial
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RD=['현대시','고전시가','현대소설','고전소설'].flatMap((g,i)=>[1,2].map(n=>[`독서 지문의 원리 (${i*2+n})`,`${g} 독해 (${n})`]));
 const C=[
-{id:'classic',n:'해독제 고전',c:'#6f5fa3',d:5,t:'19:00–22:00',hw:'홀로서기',wk:[['고전시가','사랑과 이별','규원가 · 만전춘별사 · 사미인곡','홀로서기 PART 1 (8지문, 3–18쪽)'],
+{id:'classic',n:'해독제 고전',c:'#6f5fa3',d:5,t:'19:00–22:00',hw:'홀로서기',ev:1,wk:[['고전시가','사랑과 이별','규원가 · 만전춘별사 · 사미인곡','홀로서기 PART 1 (8지문, 3–18쪽)'],
 ['고전시가','자연과 풍류','어부단가 · 성산별곡 · 상춘곡','홀로서기 PART 2 (9지문, 31–48쪽)'],
 ['고전시가','유교적 가치관','도산십이곡 · 한거십팔곡 · 속사미인곡','홀로서기 PART 3 (7지문, 67–80쪽)'],
 ['고전시가','현실 문제와 풍자','탄궁가 · 갑민가 · 우부가','홀로서기 PART 4 (6지문, 93–104쪽)'],
@@ -79,7 +79,7 @@ const C=[
 ['고전소설','사랑과 시련','채봉감별곡 · 숙영낭자전 · 최척전','홀로서기 PART 6 (7지문, 147–160쪽)'],
 ['고전소설','가정과 가문의 갈등','소현성록 · 정을선전 · 창선감의록','홀로서기 PART 7 (7지문, 175–190쪽)'],
 ['고전소설','사회 비판과 해학·풍자','배비장전 · 수궁가 · 홍길동전','홀로서기 PART 8 (7지문, 205–219쪽)']]},
-{id:'language',n:'해독제 화작언',c:'#3f7359',d:6,t:'19:00–22:00',hw:'과제',wk:[['언어','언어의 기본 개념 정리'],['언어','형태소와 단어 형성'],['언어','품사'],['언어','문장 성분과 문장의 짜임'],['언어','문법 요소와 음운 변동'],['언어','담화, 단어의 의미, 중세 국어'],['화법과 작문','기출 지문 학습 (1)'],['화법과 작문','기출 지문 학습 (2)']]},
+{id:'language',n:'해독제 화작언',c:'#3f7359',d:6,t:'19:00–22:00',hw:'과제',ev:1,wk:[['언어','언어의 기본 개념 정리'],['언어','형태소와 단어 형성'],['언어','품사'],['언어','문장 성분과 문장의 짜임'],['언어','문법 요소와 음운 변동'],['언어','담화, 단어의 의미, 중세 국어'],['화법과 작문','기출 지문 학습 (1)'],['화법과 작문','기출 지문 학습 (2)']]},
 {id:'level',n:'빌드업 LEVEL Ⅰ',c:'#33609a',d:8,t:'18:30–22:00',hw:'루틴 주간지',ev:1,warm:1,wk:RD}];
 const A=[['o','출석','g','○'],['l','지각','y','△'],['x','결석','r','×']],H=[['d','완료','g'],['p','일부','y'],['n','미완료','r']];
 const wt=m=>{const z=H.find(x=>x[0]===m.y);return z||m.ys?[z&&z[1],m.ys&&`${m.ys}`].filter(Boolean).join(' '):''}; // 예열 한 줄
@@ -116,7 +116,7 @@ function render(){if(!R)return;$('nav').hidden=false;const c=course(cid),mine=C.
  const r=c.wk.map((t,i)=>{const m=wk(cid,i+1);return{k:i+1,t,m,d:dateOf(cid,i+1),a:A.find(x=>x[0]===m.a),h:H.find(x=>x[0]===m.h)}}),on=r.filter(x=>!x.m.off),n=near(cid),as=on.filter(x=>x.a),hs=on.filter(x=>x.h),ys=on.filter(x=>x.m.y);
  $('main').innerHTML=`<h2>${E(R.name)} 학생</h2><p class="sub">${c.n} · ${c.t}</p><div class="sum"><span>출석<b>${as.filter(x=>x.m.a!=='x').length}/${as.length}회</b></span><span>${c.hw} 완료<b>${hs.filter(x=>x.m.h==='d').length}/${hs.length}회</b></span>${c.warm?`<span>예열 완료<b>${ys.filter(x=>x.m.y==='d').length}/${ys.length}회</b></span>`:''}</div>
  <ol class="cur vw">${r.map(x=>{const g=[x.a&&`<span class="a ${x.a[0]}">${x.a[1]}</span>`,x.h&&`<span class="h ${x.h[0]}">${c.hw} ${x.h[1]}</span>`,c.warm&&wt(x.m)&&`<span class="h">예열 ${E(wt(x.m))}</span>`].filter(Boolean).join('');
-  return`<li class="${x.k===n?'now':''}"><div class="d"><b>${x.k}주차</b>${md(x.d)}(${DN[new Date(x.d+'T00:00:00').getDay()]})</div><div><span class="t">${x.t[1]}</span><p>${x.t[0]}${x.t[2]?': '+x.t[2]:''}</p>${x.t[3]?`<p>${x.t[3]}</p>`:''}${warmOf(c,x.k)?`<p>${warmOf(c,x.k)}</p>`:''}<p>${x.m.off?'휴강':g||(x.k===n?'다음 수업':'')}</p>${c.ev&&x.m.ev?`<p class="evt">평가: ${E(x.m.ev)}</p>`:''}</div></li>`}).join('')}</ol>${foot()}`}
+  return`<li class="${x.k===n?'now':''}"><div class="d"><b>${x.k}주차</b>${md(x.d)}(${DN[new Date(x.d+'T00:00:00').getDay()]})</div><div><span class="t">${x.t[1]}</span><p>${x.t[0]}${x.t[2]?': '+x.t[2]:''}</p>${x.t[3]?`<p>${x.t[3]}</p>`:''}${warmOf(c,x.k)?`<p>${warmOf(c,x.k)}</p>`:''}<p>${x.m.off?'휴강':g||(x.k===n?'다음 수업':'')}</p>${c.ev&&x.m.ev?`<p class="evt">전달 사항: ${E(x.m.ev)}</p>`:''}</div></li>`}).join('')}</ol>${foot()}`}
 const foot=()=>`<div class="foot"><span>문의 052-937-0909</span><button class="btn" data-out>다른 코드로 보기</button></div>`;
 document.addEventListener('submit',e=>{e.preventDefault();const c=norm($('code').value);if(c.length!==10){$('err').textContent='코드는 글자와 숫자 10자리입니다.';return}open(c)});
 document.addEventListener('input',e=>{if(e.target.id==='code'){const v=norm(e.target.value).slice(0,10);if(e.inputType!=='deleteContentBackward')e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v}});
