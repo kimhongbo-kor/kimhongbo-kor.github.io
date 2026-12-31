@@ -83,7 +83,8 @@ h1 img{height:34px}h1 span{font-size:15px;color:var(--mute);font-weight:600!impo
 .post{padding:16px 18px;margin-bottom:12px;border-top:1px solid var(--line)}
 .scroll{padding:6px 12px}.name{background:#fff}.name button{font-size:17px;font-weight:800;color:var(--ink)}
 .cls article{background:#fff;border-radius:18px}.fresh{background:#fff}
-nav{background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px #22243a0d}nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-weight:600;border-top:0;position:relative}nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{font-weight:800}nav .dot{position:absolute;top:8px;left:calc(50% + 9px);margin:0}
+nav{background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px #22243a0d}nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-weight:600;border-top:0;position:relative}nav span br{display:none}nav span{line-height:1.2;text-align:center}@media(max-width:560px){#tabs button{font-size:12.5px;padding-inline:2px}#tabs.six span br{display:inline}}
+nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{font-weight:800}nav .dot{position:absolute;top:8px;left:calc(50% + 9px);margin:0}
 @media(max-width:560px){nav button{font-size:13px}}
 .evt{background:var(--soft);border-radius:12px;padding:10px 14px!important;margin:8px 0 0!important}.evt b{display:block;color:var(--c);font-size:14px}
 dialog{border-radius:22px}dialog h3{font-size:25px}
@@ -133,7 +134,7 @@ function infoHTML(dateOf,near){
   const card=(k,c,n,sub,wn,rows,pt,go)=>`<article style="--k:${c}"><div class="hd"><h3>${n}</h3><p>${sub}</p></div><div class="bd"><p class="wn">${wn}</p><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><ul>${pt.map(x=>`<li>${x}</li>`).join('')}</ul>${go}</div></article>`;
   return`<h2>2027 겨울 수업 안내</h2><p class="sub">울산 남구 옥동 · 문의 052-937-0909</p><div class="cls">${C.map(c=>{const i=I[c.id],k=near(c.id);return card(c.id,c.c,c.n,i.k,`매주 ${DN[new Date(2027,0,c.d).getDay()]}요일 ${c.t}`,[['대상',i.who],['기간',i.per],['시간',i.one],['교재',i.book],['다음 수업',`${ko(dateOf(c.id,k))} ${k}주차`],],i.pt,'')}).join('')}${card('poetry','#c2447a','해독제 현대시','2월 토막 특강','2월, 요일과 시간은 정하는 중',[['교재','해독제 현대시, 현대시 홀로서기'],['내용','자아 성찰과 삶의 탐구 / 그리움과 상실 / 현실 인식과 극복 의지 / 자연과 사물의 발견']],['평가원 기출 현대시를 네 가지 주제로 나누어 읽습니다.','본교재로 해석하는 법을 배우고 홀로서기로 스스로 다시 풉니다.'],'')}</div>`}
 
-const TT=[['me','내 기록'],['news','소식'],['info','수업 안내']];
+const TT=[['me','내 기록'],['news','이번 주 이야기'],['info','수업 안내']];
 let R=null,cid='',tab='me',code='',stop=null,err='';
 const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,''),keep=(k,v)=>{try{v===null?localStorage.removeItem("demo-"+k):localStorage.setItem("demo-"+k,v)}catch(e){}},got=k=>{try{return localStorage.getItem("demo-"+k)||''}catch(e){return''}};
 const wk=(c,k)=>R?.weeks?.[c]?.[k-1]||{},dateOf=(c,k)=>wk(c,k).date||iso(new Date(2027,0,course(c).d+7*(k-1)));
@@ -150,10 +151,10 @@ function open(c){err='';code=c;$('main').innerHTML='<p class="empty">기록을 �
 function render(){if(!R)return;$('nav').hidden=false;const c=course(cid),mine=C.filter(x=>(R.courses||[]).includes(x.id));if(c)document.documentElement.style.setProperty('--c',c.c);
  $('courses').hidden=tab!=='me'||mine.length<2;$('courses').innerHTML=mine.map(x=>`<button data-c="${x.id}" aria-pressed="${x.id===cid}">${x.n}</button>`).join('');
  $('tabs').innerHTML=TT.map(([i,n])=>`<button data-t="${i}" ${i===tab?'aria-current="page"':''}>${icon(i)}<span>${n}</span>${i==='news'&&tab!=='news'&&newest()>got('seen')?'<i class="dot" role="img" aria-label="새 글"></i>':''}</button>`).join('');
- if(tab==='news'){keep('seen',newest());$('main').innerHTML=`<h2>소식</h2><p class="sub" style="margin-bottom:14px">선생님이 올려 주신 글과 자료입니다.</p>${posts().map(p=>postBox(p,mine.length>1?p.c.map(x=>course(x)?.n).filter(Boolean).join(', '):'')).join('')||'<p class="empty">아직 올라온 글이 없습니다.</p>'}`;return}
+ if(tab==='news'){keep('seen',newest());$('main').innerHTML=`<h2>이번 주 이야기</h2><p class="sub" style="margin-bottom:14px">선생님이 매주 들려주시는 이야기와 자료입니다. 지난 이야기도 볼 수 있습니다.</p>${posts().map(p=>postBox(p,mine.length>1?p.c.map(x=>course(x)?.n).filter(Boolean).join(', '):'')).join('')||'<p class="empty">아직 올라온 글이 없습니다.</p>'}`;return}
  if(tab==='info'){$('main').innerHTML=infoHTML((c,k)=>dateOf(c,k),near,false);return}
  if(!c){$('main').innerHTML=`<h2>${E(R.name)} 학생</h2><p class="empty">등록된 반이 없습니다.</p>${foot()}`;return}
- const np=newest()>got('seen')?posts().find(p=>p.date+p.id===newest()):null,fresh=np?`<button class="fresh" data-t="news"><b>새 소식</b><span>${E(np.title)}</span></button>`:'';
+ const np=newest()>got('seen')?posts().find(p=>p.date+p.id===newest()):null,fresh=np?`<button class="fresh" data-t="news"><b>이번 주 이야기</b><span>${E(np.title)}</span></button>`:'';
  const notes=mine.filter(x=>{const n=R.notice?.[x.id];return n&&n.text&&(!n.until||n.until>=iso(new Date()))}).map(x=>noteBox(x,R.notice[x.id])).join('').replace('class="nt"','class="nt" style="margin-top:14px"');
  const r=c.wk.map((t,i)=>{const m=wk(cid,i+1);return{k:i+1,t,m,d:dateOf(cid,i+1),a:A.find(x=>x[0]===m.a),h:H.find(x=>x[0]===m.h)}}),on=r.filter(x=>!x.m.off),n=near(cid),as=on.filter(x=>x.a),hs=on.filter(x=>x.h),ys=on.filter(x=>x.m.y);
  $('main').innerHTML=`<h2 class="me">${E(R.name)} 학생</h2><p class="sub">${c.n} · ${c.t}</p>${fresh}${notes}<div class="sum"><span>출석<b>${as.filter(x=>x.m.a!=='x').length}/${as.length}회</b></span><span>${c.hw} 완료<b>${hs.filter(x=>x.m.h==='d').length}/${hs.length}회</b></span>${c.warm?`<span>예열 완료<b>${ys.filter(x=>x.m.y==='d').length}/${ys.length}회</b></span>`:''}</div>
