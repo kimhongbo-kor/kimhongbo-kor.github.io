@@ -297,7 +297,7 @@ let P=null,syncT=null;
 const pub=s=>({name:s.name,posts:postsOf().map(p=>({...p,c:(p.c||[]).filter(x=>(s.courses||[]).includes(x))})).filter(p=>p.c.length),notice:Object.fromEntries(mine(s.id).filter(c=>live(noteOf(c.id))).map(c=>[c.id,{text:noteOf(c.id).text,until:noteOf(c.id).until||''}])),courses:mine(s.id).map(c=>c.id),weeks:Object.fromEntries(mine(s.id).map(c=>[c.id,c.wk.map((_,i)=>{const m=mk(c.id,i+1,s.id),l=les(c.id,i+1),o={a:m.a||'',h:m.h||''};if(c.warm){o.y=m.y||'';o.evy=m.evy||''}if(c.ev)o.ev=m.ev||'';if(l.date)o.date=l.date;if(l.off)o.off=true;return o})]))});
 function sync(){clearTimeout(syncT);syncT=setTimeout(()=>{if(!ready||!P)return;const want={};for(const s of Object.values(S))if(s.open&&s.code)want[s.code]=pub(s);
  for(const c in want)if(!P[c]||canon(P[c])!==canon(want[c])){P[c]=want[c];put('records',c,want[c])}
- for(const c in P)if(!want[c]){delete P[c];put('records',c,null)}},400)}
+ for(const c in P)if(!want[c]){delete P[c];put('records',c,null);if(window.VAPID)db.collection('tokens').where('code','==',c).get().then(q=>q.docs.forEach(d=>db.doc('tokens/'+d.id).delete().catch(()=>{}))).catch(()=>{})}},400)}
 render();
 (async()=>{let got={};const fail=setTimeout(()=>{if(!ready)note('불러오지 못했습니다. 로그인과 연결을 확인하고 다시 열어 주세요')},10000);
  db=await openDb();
@@ -312,7 +312,7 @@ render();
 }
 </script>
 <script>
-(()=>{const V='0248de8021',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
+(()=>{const V='2e84380972',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
 const go=async()=>{try{if(document.hidden||busy())return;const v=(await(await fetch('/app/version.json?'+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===V||busy()||sessionStorage.getItem('upd')===v)return;sessionStorage.setItem('upd',v);location.replace(location.pathname+'?v='+v)}catch(e){}};
 go();document.addEventListener('visibilitychange',go);setInterval(go,300000)})();
 </script>
