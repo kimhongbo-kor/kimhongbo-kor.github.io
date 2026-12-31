@@ -77,7 +77,8 @@ h1 img{height:34px}h1 span{font-size:15px;color:var(--mute);font-weight:600!impo
 .st{padding:18px;margin-bottom:12px}
 .nm{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:12px;align-items:center}.nm b{font-size:22px;font-weight:800;line-height:1.25;color:var(--ink)}.nm small{grid-column:2;font-size:14.500px}
 .av{grid-row:1/3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--c);font:800 19px/1 'Pretendard Variable',Pretendard,sans-serif}
-.seg span{font-weight:600}.seg button{background:#fff;font-weight:600}
+.seg span{font-weight:800;font-size:15px;color:var(--ink)}.seg button{background:#fff;font-weight:700;color:var(--ink);border:1.5px solid #a9aec6;margin-left:-1.5px}.st{border-color:#c3c7da}.ev{font-weight:700;color:var(--ink);font-size:15px}.ev small{font-weight:500;color:var(--mute)}.ev textarea{border:1.5px solid #a9aec6;font-weight:400}
+@media(max-width:760px){.seg span{width:84px;flex:none}}
 .cur{display:grid;gap:10px}.cur li,.cur.vw li,.cur li.now,.cur.vw li.now{padding:16px 18px;margin:0;border-radius:18px;border:1px solid var(--line)}.cur li.now,.cur.vw li.now{border:2px solid var(--c);background:#fff}.cur .t{font-size:18px;font-weight:800}
 .ppl{gap:10px}.ppl button{padding:14px 18px;border-bottom:1px solid var(--line)}.ppl b{font-size:20px;font-weight:800}
 .post{padding:16px 18px;margin-bottom:12px;border-top:1px solid var(--line)}
@@ -169,7 +170,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('button')?.datase
 firebase.initializeApp(window.FB);const c0=DEMO.code();c0.length===10?open(c0):gate();
 }
 </script><script>
-(()=>{const V='3887b9a11c',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
+(()=>{const V='def6bb8d8b',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
 const go=async()=>{try{if(document.hidden||busy())return;const v=(await(await fetch('/app/version.json?'+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===V||busy()||sessionStorage.getItem('upd')===v)return;sessionStorage.setItem('upd',v);location.replace(location.pathname+'?v='+v)}catch(e){}};
 go();document.addEventListener('visibilitychange',go);setInterval(go,300000)})();
 </script>
