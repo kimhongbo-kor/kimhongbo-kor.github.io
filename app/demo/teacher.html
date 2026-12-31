@@ -117,8 +117,8 @@ const C=[
 {id:'level',n:'빌드업 LEVEL Ⅰ',c:'#2468d6',d:8,t:'18:30–22:00',hw:'루틴 주간지',ev:1,warm:1,wk:RD}];
 const A=[['o','출석','g','○'],['l','지각','y','△'],['x','결석','r','×']],H=[['d','완료','g'],['p','일부','y'],['n','미완료','r']];
 const wt=m=>{const z=H.find(x=>x[0]===m.y);return z?z[1]:''};
-// 나의 편지: 예열이 있는 반은 주간지와 예열을 따로 적는다
-const letters=(c,m)=>[['나의 편지'+(c.warm?' ('+c.hw+')':''),m.ev],['나의 편지 (예열)',c.warm&&m.evy]].filter(x=>x[1]);
+// 잔소리와 응원: 예열이 있는 반은 주간지와 예열을 따로 적는다
+const letters=(c,m)=>[['잔소리와 응원'+(c.warm?' ('+c.hw+')':''),m.ev],['잔소리와 응원 (예열)',c.warm&&m.evy]].filter(x=>x[1]);
 const letterHTML=(c,m,pre)=>letters(c,m).map(([n,t])=>`<p class="evt"><b>${pre||''}${n}</b>${LK(t)}</p>`).join(''); // 예열 한 줄
 const warmOf=(c,k)=>c.warm&&k>1?`예열 ${k-1}회 (지난주 복습: ${c.wk[k-2].slice(0,2).join(', ')})`:'';
 const DN='일월화수목금토',T=[['check','체크'],['all','현황'],['news','이번 주 <br>이야기'],['plan','수업과정'],['info','수업 안내'],['people','학생']];
@@ -179,7 +179,7 @@ function render(){shell();const c=course(cid),ls=inC(cid),m=$('main');
   m.innerHTML=`<h2>2027 겨울 수업 안내</h2><p class="sub">울산 남구 옥동 · 문의 052-937-0909</p><div class="cls">${C.map(c=>{const i=I[c.id],k=near(c.id);return card(c.id,c.c,c.n,i.k,`매주 ${DN[new Date(2027,0,c.d).getDay()]}요일 ${c.t}`,[['대상',i.who],['기간',i.per],['시간',i.one],['교재',i.book],['다음 수업',`${ko(dateOf(c.id,k))} ${k}주차`],['학생',inC(c.id).length+'명']],i.pt,`<button class="btn" data-plan="${c.id}">8주 수업과정 보기</button>`)}).join('')}${card('poetry','#c2447a','해독제 현대시','2월 토막 특강','2월, 요일과 시간은 정하는 중',[['교재','해독제 현대시, 현대시 홀로서기'],['내용','자아 성찰과 삶의 탐구 / 그리움과 상실 / 현실 인식과 극복 의지 / 자연과 사물의 발견']],['평가원 기출 현대시를 네 가지 주제로 나누어 읽습니다.','본교재로 해석하는 법을 배우고 홀로서기로 스스로 다시 풉니다.'],'')}</div>`}
  else{m.innerHTML=`<div class="head"><h2>학생 ${Object.keys(S).length}명</h2><button class="btn p" data-do="add">학생 추가</button></div><div class="bar" style="margin-top:12px"><button class="btn" data-do="prall">안내문 모두 인쇄</button><button class="btn" data-do="codes">개인 코드 목록 복사</button>${Object.keys(S).length?'':'<button class="btn" data-do="imp">명단 파일 가져오기</button><input type="file" id="imp" accept=".json" hidden>'}<button class="btn" data-do="bak">기록 백업 내려받기</button><button class="btn" data-do="out">로그아웃</button></div><div class="bar" style="margin-top:14px"><input id="q" type="search" placeholder="이름이나 학교로 찾기" aria-label="학생 찾기"></div><div class="ppl" id="ppl"></div>`;$('q').value=q;people()}
  see()}
-const letter=(s,f,n)=>`<label class="ev">나의 편지${n?' · '+n:''} <small>학생·학부모에게 보임</small><textarea id="${f}-${E(s.id)}" data-f="${f}" rows="2" maxlength="1000" placeholder="${n?n+'에 대해 ':''}학생에게 쓰는 편지"></textarea></label>`;
+const letter=(s,f,n)=>`<label class="ev">잔소리와 응원${n?' · '+n:''} <small>학생·학부모에게 보임</small><textarea id="${f}-${E(s.id)}" data-f="${f}" rows="2" maxlength="1000" placeholder="${n?n+'에 대해 ':''}학생에게 하고 싶은 말"></textarea></label>`;
 const noticeBar=()=>{const nt=noteOf(cid);return`<div class="nt nbar"><div><b>반 공지</b><p>${nt.text?E(nt.text):'없음'}</p>${nt.text&&nt.until?`<small>${live(nt)?ko(nt.until)+'까지 보임':'기간이 지나 학생에게 보이지 않음'}</small>`:''}</div><button class="btn" data-note>${nt.text?'고치기':'공지 쓰기'}</button></div>`};
 function people(){const l=Object.values(S).filter(s=>(s.name+(s.school||'')).includes(q.trim())).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
  $('ppl').innerHTML=l.map(s=>`<button data-s="${E(s.id)}" data-do="info"><b>${E(s.name)}</b> ${E([s.school,s.grade&&s.grade+'학년'].filter(Boolean).join(' '))}<small>${C.filter(c=>(s.courses||[]).includes(c.id)).map(c=>c.n).join(', ')||'신청 강좌 없음'}</small></button>`).join('')||'<p class="empty">찾는 학생이 없습니다.</p>'}
@@ -260,7 +260,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(F.kind==='note'){const t=$('f-note').value.trim(),u=$('f-until').value;if(!t){$('err').textContent='공지 내용을 적어 주세요.';return}if(u&&u<iso(new Date())){$('err').textContent='이미 지난 날짜입니다.';return}const k=F.c+'-notice',v={text:t,until:u};L[k]=v;put('lessons',k,v)}
   else{const v=readL(),k=F.c+'-'+F.id;if(!v.date)delete v.date;L[k]=v;put('lessons',k,v)}D.close();render();sync()}
 });
-/* 나의 편지: 적다가 1초 쉬면 저장. 적기 시작한 반·주차에 저장 */
+/* 잔소리와 응원: 적다가 1초 쉬면 저장. 적기 시작한 반·주차에 저장 */
 const wait={},flush=k=>{const x=wait[k];if(!x)return;clearTimeout(x.t);delete wait[k];const v=x.v.trim();if((mk(x.c,x.w,x.s)[x.f]||'')!==v)setMark(x.s,{[x.f]:v},x.c,x.w)};
 document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!['ev','evy'].includes(f))return;const s=e.target.closest('.st').dataset.s,k=[cid,w,s,f].join();clearTimeout(wait[k]?.t);wait[k]={c:cid,w,s,f,v:e.target.value,t:setTimeout(()=>flush(k),1000)}});
 document.addEventListener('change',()=>Object.keys(wait).forEach(flush));addEventListener('pagehide',()=>Object.keys(wait).forEach(flush));
@@ -298,7 +298,7 @@ render();
 }
 </script>
 <script>
-(()=>{const V='def6bb8d8b',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
+(()=>{const V='f5b99cf337',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
 const go=async()=>{try{if(document.hidden||busy())return;const v=(await(await fetch('/app/version.json?'+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===V||busy()||sessionStorage.getItem('upd')===v)return;sessionStorage.setItem('upd',v);location.replace(location.pathname+'?v='+v)}catch(e){}};
 go();document.addEventListener('visibilitychange',go);setInterval(go,300000)})();
 </script>

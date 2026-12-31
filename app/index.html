@@ -115,8 +115,8 @@ const C=[
 {id:'level',n:'빌드업 LEVEL Ⅰ',c:'#2468d6',d:8,t:'18:30–22:00',hw:'루틴 주간지',ev:1,warm:1,wk:RD}];
 const A=[['o','출석','g','○'],['l','지각','y','△'],['x','결석','r','×']],H=[['d','완료','g'],['p','일부','y'],['n','미완료','r']];
 const wt=m=>{const z=H.find(x=>x[0]===m.y);return z?z[1]:''};
-// 나의 편지: 예열이 있는 반은 주간지와 예열을 따로 적는다
-const letters=(c,m)=>[['나의 편지'+(c.warm?' ('+c.hw+')':''),m.ev],['나의 편지 (예열)',c.warm&&m.evy]].filter(x=>x[1]);
+// 잔소리와 응원: 예열이 있는 반은 주간지와 예열을 따로 적는다
+const letters=(c,m)=>[['잔소리와 응원'+(c.warm?' ('+c.hw+')':''),m.ev],['잔소리와 응원 (예열)',c.warm&&m.evy]].filter(x=>x[1]);
 const letterHTML=(c,m,pre)=>letters(c,m).map(([n,t])=>`<p class="evt"><b>${pre||''}${n}</b>${LK(t)}</p>`).join(''); // 예열 한 줄
 const warmOf=(c,k)=>c.warm&&k>1?`예열 ${k-1}회 (지난주 복습: ${c.wk[k-2].slice(0,2).join(', ')})`:'';
 const DN='일월화수목금토';
@@ -170,7 +170,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('button')?.datase
 firebase.initializeApp(window.FB);const c0=norm(got('code'));c0.length===10?open(c0):gate();
 }
 </script><script>
-(()=>{const V='def6bb8d8b',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
+(()=>{const V='f5b99cf337',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
 const go=async()=>{try{if(document.hidden||busy())return;const v=(await(await fetch('/app/version.json?'+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===V||busy()||sessionStorage.getItem('upd')===v)return;sessionStorage.setItem('upd',v);location.replace(location.pathname+'?v='+v)}catch(e){}};
 go();document.addEventListener('visibilitychange',go);setInterval(go,300000)})();
 </script>
