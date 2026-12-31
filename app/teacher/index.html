@@ -65,10 +65,10 @@ dialog label{display:block;font-size:14px;color:var(--mute);margin-top:12px}dial
 <nav aria-label="화면"><div id="tabs" class="six"></div></nav>
 <div id="login" hidden><div><img src="../icon-512.png" width="120" height="120" alt=""><h2>선생님 로그인</h2><p class="sub">학원 구글 계정으로 로그인해 주세요.</p><button class="btn p" id="gin">구글로 로그인</button><p class="err" id="lerr" role="alert"></p></div></div><style>#login{position:fixed;inset:0;background:var(--bg);z-index:9;display:grid;place-items:center;text-align:center;padding:20px}#login img{border-radius:28px}.code{font:700 22px/1.4 ui-monospace,monospace;letter-spacing:.08em;user-select:all}</style>
 <style>#sheet{display:none}@media print{@page{size:A4;margin:0}html,body{background:#fff!important;padding:0!important;margin:0!important}body>*:not(#sheet){display:none!important}#sheet{display:block;color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-#sheet{*{box-sizing:border-box}&{font:12pt/1.65 "Noto Sans CJK KR";color:#1c2333;word-break:keep-all}.p{width:210mm;height:296.5mm;break-after:page;padding:17mm 18mm 14mm;display:flex;flex-direction:column;overflow:hidden}h1,h2{font-family:"Noto Serif CJK KR";margin:0;line-height:1.3}h1{font-size:29pt}.t{display:flex;align-items:center;gap:7mm;border-bottom:.4mm solid #33609a;padding-bottom:7mm}.t img{width:30mm;border-radius:7mm}.t p{margin:1.5mm 0 0;font-size:13pt;color:#4a5264}
-.q{display:flex;gap:11mm;align-items:center;margin:6mm 0 5mm}.qr{width:62mm;height:62mm;flex:none}.q h2{font-size:18pt;margin-bottom:2mm}.q p{margin:0 0 2mm}.u{font-size:11.5pt;color:#33609a}
-.s{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 7mm;border-top:.2mm solid #c9ced8;padding-top:6mm}h3{font-size:14.5pt;margin:0 0 2mm;color:#33609a}ol{margin:0;padding-left:6mm}li{margin-bottom:1.3mm}.s small{font-size:11.5pt;font-weight:400;color:#4a5264;display:block}
-.n{margin:5mm 0 0;font-size:11.5pt;color:#4a5264}.c{margin-top:auto;border:.4mm solid #33609a;border-radius:4mm;padding:6mm 8mm}.c div{display:flex;gap:8mm;font-size:14pt;font-weight:700;align-items:end}.c span{flex:1;border-bottom:.25mm solid #1c2333;height:10mm;margin-left:3mm;display:inline-block}.c label{display:flex;align-items:end;flex:1}.c label+label{flex:1.6}.c p{margin:4mm 0 0;font-size:11.5pt}.f{display:flex;justify-content:space-between;margin-top:6mm;font-size:11.5pt;color:#4a5264}.t img{height:30mm}.c span{text-align:center;height:auto;min-height:10mm;line-height:1.5;white-space:nowrap}.c .cd{font:700 17pt/1.35 ui-monospace,Consolas,monospace;letter-spacing:.06em}}</style><div id="sheet" aria-hidden="true"></div>
+#sheet{*{box-sizing:border-box}&{font:12pt/1.65 "Noto Sans CJK KR";color:#1c2333;word-break:keep-all}.p{width:210mm;height:296.5mm;break-after:page;padding:17mm 18mm 14mm;display:flex;flex-direction:column;overflow:hidden}h1,h2{font-family:"Noto Serif CJK KR";margin:0;line-height:1.3}h1{font-size:29pt}.t{display:flex;align-items:center;gap:7mm;border-bottom:.4mm solid #33609a;padding-bottom:5mm}.t img{width:25mm;border-radius:6mm}.t p{margin:1.5mm 0 0;font-size:13pt;color:#4a5264}
+.q{display:flex;gap:11mm;align-items:center;margin:4mm 0 3mm}.qr{width:54mm;height:54mm;flex:none}.q h2{font-size:18pt;margin-bottom:2mm}.q p{margin:0 0 2mm}.u{font-size:11.5pt;color:#33609a}
+.s{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 7mm;border-top:.2mm solid #c9ced8;padding-top:4mm}h3{font-size:14.5pt;margin:0 0 2mm;color:#33609a}ol{margin:0;padding-left:6mm}li{margin-bottom:1.3mm}.s small{font-size:11.5pt;font-weight:400;color:#4a5264;display:block}
+.al{margin-top:4mm;border-top:.2mm solid #c9ced8;padding-top:4mm}.al h3{margin-bottom:1mm}.al p{margin:0}.n{margin:3mm 0 0;font-size:11.5pt;color:#4a5264}.c{margin-top:auto;border:.4mm solid #33609a;border-radius:4mm;padding:4mm 8mm}.c div{display:flex;gap:8mm;font-size:14pt;font-weight:700;align-items:end}.c span{flex:1;border-bottom:.25mm solid #1c2333;height:10mm;margin-left:3mm;display:inline-block}.c label{display:flex;align-items:end;flex:1}.c label+label{flex:1.6}.c p{margin:4mm 0 0;font-size:11.5pt}.f{display:flex;justify-content:space-between;margin-top:4mm;font-size:11.5pt;color:#4a5264}.t img{height:25mm}.c span{text-align:center;height:auto;min-height:10mm;line-height:1.5;white-space:nowrap}.c .cd{font:700 17pt/1.35 ui-monospace,Consolas,monospace;letter-spacing:.06em}}</style><div id="sheet" aria-hidden="true"></div>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <style>
 /* 밝은 화면 */
@@ -100,7 +100,7 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.900;
 #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#22243a;color:#fff;border-radius:14px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);z-index:20;transition:.25s;font-weight:600}#toast.on{opacity:1;transform:translate(-50%,0)}
 dialog{border-radius:22px}dialog h3{font-size:25px}
 </style>
-<script src="../lib/firebase-app-compat.js"></script><script src="../lib/firebase-auth-compat.js"></script><script src="../lib/firebase-firestore-compat.js"></script><script src="../config.js?v=2e84380972"></script>
+<script src="../lib/firebase-app-compat.js"></script><script src="../lib/firebase-auth-compat.js"></script><script src="../lib/firebase-firestore-compat.js"></script><script src="../config.js?v=05f780c8db"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -231,6 +231,7 @@ const sheet=s=>`<div class=p><div class=t><img src=../icon-512.png><div><h1>내 
 <div><h2>카메라로 QR을 찍으세요</h2><p>화면이 열리면 아래 방법으로 먼저 홈 화면에 추가하고, 새로 생긴 아이콘으로 열어 개인 코드를 넣으세요.</p><p>학생과 학부모님 모두 같은 코드를 씁니다.</p><div class=u>kimhongbo-kor.github.io/app</div></div></div>
 <div class=s><div><h3>갤럭시<small>삼성 인터넷</small></h3><ol><li>주소 오른쪽의 아래 화살표(↓)를 누릅니다.</li><li>‘설치’ 또는 ‘추가’를 누릅니다.</li><li>화살표가 없으면 아래쪽 메뉴의 ‘현재 페이지 추가’를 씁니다.</li></ol></div><div><h3>갤럭시<small>크롬</small></h3><ol><li>오른쪽 위 점 세 개(⋮)를 누릅니다.</li><li>‘홈 화면에 추가’를 누릅니다.</li><li>‘설치’ 또는 ‘추가’를 누릅니다.</li></ol></div><div><h3>아이폰<small>사파리</small></h3><ol><li>공유 단추(위쪽 화살표)를 누릅니다.</li><li>‘홈 화면에 추가’를 누릅니다.</li><li>오른쪽 위 ‘추가’를 누릅니다.</li></ol></div></div>
 <p class=n>카카오톡 안에서 열렸다면 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.</p>
+<div class=al><h3>알림 켜기</h3><p>개인 코드를 넣은 뒤 첫 화면의 <b>‘알림 받기’</b>를 누르고, 휴대폰이 물으면 <b>‘허용’</b>을 누르세요. 공지와 이번 주 이야기가 올라오면 알려 드립니다. 아이폰은 꼭 홈 화면에 추가한 아이콘으로 열어야 합니다.</p></div>
 <div class=c><div><label>이름<span>${E(s.name)}</span></label><label>개인 코드<span class=cd>${pc(E(s.code))}</span></label></div><p>코드를 아는 사람은 기록을 볼 수 있으니 다른 사람에게 알려 주지 마세요. 잃어버리면 학원에서 새로 만들어 드립니다.</p></div>
 <div class=f><span>김홍보 국어학원 · 울산 남구 옥동</span><span>문의 052-937-0909</span></div></div>`;
 async function printSheets(l){$('sheet').innerHTML=l.map(sheet).join('');await Promise.all([...$('sheet').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));try{await document.fonts.ready}catch(e){}window.print()}
@@ -251,7 +252,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.do==='codes')copy(b,Object.values(S).filter(s=>s.open&&s.code).sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(s=>s.name+'\t'+pc(s.code)).join('\n')||'공개한 학생이 없습니다.')
  else if(d.do==='bak'){const u=URL.createObjectURL(new Blob([JSON.stringify({students:S,marks:M,lessons:L})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='김홍보국어_기록백업_'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
  else if(d.do==='imp')$('imp').click()
- else if(d.cc)copy(b,`[김홍보 국어학원] ${S[d.cc].name} 학생\n학습 기록 보기\nhttps://kimhongbo-kor.github.io/app/\n개인 코드: ${pc(S[d.cc].code)}\n\n본인과 학부모님만 써 주세요.`)
+ else if(d.cc)copy(b,`[김홍보 국어학원] ${S[d.cc].name} 학생\n학습 기록 보기\nhttps://kimhongbo-kor.github.io/app/\n개인 코드: ${pc(S[d.cc].code)}\n\n코드를 넣은 뒤 [알림 받기]를 누르면 공지를 휴대폰으로 알려 드립니다.\n본인과 학부모님만 써 주세요.`)
  else if(d.nc){if(!d.sure){d.sure=1;b.textContent='정말 바꾸기 (예전 코드는 못 씁니다)';return}const s=S[d.nc];s.code=newCode();const{id:_,...doc}=s;put('students',d.nc,doc);sync();info(d.nc)}
  else if(d.do==='copy')copy(b,msg(sid))
  else if(d.rep)copy(b,rep(d.rep,d.vc))
@@ -312,7 +313,7 @@ render();
 }
 </script>
 <script>
-(()=>{const V='2e84380972',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
+(()=>{const V='05f780c8db',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
 const go=async()=>{try{if(document.hidden||busy())return;const v=(await(await fetch('/app/version.json?'+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===V||busy()||sessionStorage.getItem('upd')===v)return;sessionStorage.setItem('upd',v);location.replace(location.pathname+'?v='+v)}catch(e){}};
 go();document.addEventListener('visibilitychange',go);setInterval(go,300000)})();
 </script>
