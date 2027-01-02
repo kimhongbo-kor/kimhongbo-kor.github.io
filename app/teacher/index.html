@@ -102,7 +102,7 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.900;
 #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#22243a;color:#fff;border-radius:14px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);z-index:20;transition:.25s;font-weight:600}#toast.on{opacity:1;transform:translate(-50%,0)}
 dialog{border-radius:22px}dialog h3{font-size:25px}
 </style>
-<script src="../lib/firebase-app-compat.js"></script><script src="../lib/firebase-auth-compat.js"></script><script src="../lib/firebase-firestore-compat.js"></script><script src="../config.js?v=04e7efbbc0"></script>
+<script src="../lib/firebase-app-compat.js"></script><script src="../lib/firebase-auth-compat.js"></script><script src="../lib/firebase-firestore-compat.js"></script><script src="../config.js?v=907eced755"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -334,7 +334,7 @@ render();
 }
 </script>
 <script>
-(()=>{const V='04e7efbbc0',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
+(()=>{const V='907eced755',busy=()=>document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea')||/저장 중|저장하지 못/.test(document.getElementById('save')?.textContent||'');
 const go=async()=>{try{if(document.hidden||busy())return;const v=(await(await fetch('/app/version.json?'+Date.now(),{cache:'no-store'})).json()).v;if(!v||v===V||busy()||sessionStorage.getItem('upd')===v)return;sessionStorage.setItem('upd',v);location.replace(location.pathname+'?v='+v)}catch(e){}};
 go();document.addEventListener('visibilitychange',go);setInterval(go,300000)})();
 </script>
